@@ -1,1 +1,12 @@
 .aider*
+
+# LaTeX build artifacts (SRS збирається з spec/srs.tex)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+spec/srs.pdf
+__pycache__/
