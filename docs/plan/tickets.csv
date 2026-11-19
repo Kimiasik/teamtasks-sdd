@@ -1,0 +1,30 @@
+id;type;title;reqs;depends_on;agent_days;human_hours;executor;stage;status
+T-01;Specification;Базова SRS v1.0 як еталон планування (тег spec-v1.0);усі REQ;;0;0;Людина;0;Done
+ADD-001;Addendum;Поведінка першого запуску без конфігурації керівника (SRS v1.1);REQ-F-007;T-01;0.25;1;Агент + Людина;0;Done
+G-00;Gate;PLAN-GATE: затвердження декомпозиції, плану й ризиків;усі REQ;ADD-001;0;1.5;Людина;0;Done
+T-02;Documentation;ADR-001: вибір мови, фреймворку, СУБД і тестового інструменту;CON-5;G-00;0.5;1;Агент + Людина;1;Backlog
+T-03;Test;Тестовий каркас (BDD-раннер, фабрики, керований годинник) і загальні тести API;REQ-IF-001 REQ-IF-002 REQ-IF-003 REQ-IF-005 REQ-IF-006 REQ-F-050 REQ-NF-010;T-02;1;1;Агент;1;Backlog
+T-05;Test;Автоматизація auth.feature, users.feature, startup.feature;REQ-F-001 REQ-F-002 REQ-F-003 REQ-F-004 REQ-F-005 REQ-F-006 REQ-F-007 REQ-NF-003 REQ-NF-004;T-03;1;1;Агент;1;Backlog
+G-01;Gate;TEST-GATE-1: тести фундаменту, автентифікації й користувачів відповідають AC;REQ-F-001..007 REQ-F-050 REQ-IF-001 REQ-IF-002 REQ-IF-003 REQ-IF-005 REQ-IF-006 REQ-NF-010;T-03 T-05;0;2;Людина;1;Backlog
+T-04;Feature;Каркас сервера: конфігурація через env, сховище з транзакціями, формат помилок, 404/405, дати UTC;REQ-NF-009 REQ-IF-001 REQ-IF-003 REQ-IF-005 REQ-IF-006 REQ-F-050 REQ-NF-005 REQ-NF-006 REQ-NF-010;G-01;1;1;Агент;1;Backlog
+T-06;Feature;Автентифікація, токени, хешування паролів, початковий керівник;REQ-F-001 REQ-F-002 REQ-IF-002 REQ-NF-002 REQ-NF-003 REQ-F-007;T-04;1;1.5;Агент;1;Backlog
+T-07;Feature;Керування користувачами: створення, деактивація, список, зміна пароля;REQ-F-003 REQ-F-004 REQ-F-005 REQ-F-006 REQ-NF-004;T-06;1;1;Агент;1;Backlog
+T-08;Verification;Верифікація етапу 1: тести, зберігання паролів, матриця прав для користувачів;REQ-F-001..007 REQ-F-050 REQ-IF-001 REQ-IF-002 REQ-IF-003 REQ-IF-005 REQ-IF-006 REQ-NF-002 REQ-NF-003 REQ-NF-004;T-07;0.5;1;Агент + Людина;1;Backlog
+G-02;Gate;SEC-GATE: безпека автентифікації, деактивації та прав доступу;REQ-F-002 REQ-F-004 REQ-NF-002 REQ-NF-003 REQ-NF-004;T-08;0;1.5;Людина;1;Backlog
+T-09;Test;Автоматизація projects.feature, tasks.feature, status.feature;REQ-F-010 REQ-F-011 REQ-F-012 REQ-F-020 REQ-F-021 REQ-F-022 REQ-F-023 REQ-F-024 REQ-F-025 REQ-F-026 REQ-IF-004 REQ-NF-004;T-03;1.5;1;Агент;2;Backlog
+G-03;Gate;TEST-GATE-2: тести проєктів, завдань і статусів відповідають AC;REQ-F-010..026 REQ-IF-004;T-09 G-02;0;2;Людина;2;Backlog
+T-10;Feature;Проєкти: створення, перейменування, список;REQ-F-010 REQ-F-011 REQ-F-012 REQ-NF-004;G-03;0.5;0.5;Агент;2;Backlog
+T-11;Feature;Завдання: створення, валідація, перегляд, редагування, призначення, видалення;REQ-F-020 REQ-F-021 REQ-F-022 REQ-F-023 REQ-F-024 REQ-F-026 REQ-IF-005 REQ-NF-004 REQ-NF-006;T-10;1.5;1.5;Агент;2;Backlog
+T-12;Feature;Зміна статусу завдання;REQ-F-025 REQ-IF-004 REQ-NF-004;T-11;0.5;0.5;Агент;2;Backlog
+T-13;Verification;Верифікація етапу 2, зокрема атомарність видалення;REQ-F-010..026 REQ-IF-004 REQ-NF-004 REQ-NF-006;T-12;0.5;1;Агент + Людина;2;Backlog
+T-14;Test;Автоматизація board.feature і comments.feature;REQ-F-027 REQ-F-030 REQ-F-040 REQ-F-041;T-03;1;0.5;Агент;3;Backlog
+T-18;Test;Тести НФВ: продуктивність, перезапуск, атомарність, сховище паролів;REQ-NF-001 REQ-NF-002 REQ-NF-005 REQ-NF-006;T-03;1;1;Агент;3;Backlog
+G-04;Gate;TEST-GATE-3: тести дошки, коментарів і НФВ відповідають AC;REQ-F-027 REQ-F-030 REQ-F-040 REQ-F-041 REQ-NF-001 REQ-NF-005 REQ-NF-006;T-14 T-18 G-03;0;1.5;Людина;3;Backlog
+T-15;Feature;Список завдань і дошка проєкту;REQ-F-027 REQ-F-030;G-04 T-13;1;0.5;Агент;3;Backlog
+T-16;Feature;Коментарі до завдань;REQ-F-040 REQ-F-041;G-04 T-13;0.5;0.5;Агент;3;Backlog
+T-17;Verification;Верифікація етапу 3;REQ-F-027 REQ-F-030 REQ-F-040 REQ-F-041;T-15 T-16;0.5;0.5;Агент + Людина;3;Backlog
+T-19;Documentation;Опис API docs/openapi.yaml;REQ-NF-008;T-17;0.5;0.5;Агент;4;Backlog
+T-20;Documentation;README: запуск однією командою, змінні середовища;REQ-NF-009;T-17;0.5;0.5;Агент;4;Backlog
+T-21;Verification;Повна верифікація: усі SC, покриття >= 80 %, p95, запуск з README, check_spec, матриця;REQ-NF-001 REQ-NF-007 REQ-NF-008 REQ-NF-009 REQ-NF-010;T-17 T-18 T-19 T-20;1;1;Агент + Людина;4;Backlog
+T-22;Validation;Валідація задуму: ручний прохід ключових потоків, відповідність idea.md і SRS;усі REQ-F;T-21;0;2;Людина;4;Backlog
+G-05;Gate;RELEASE-GATE: рішення про завершення v1.0;усі REQ;T-22;0;1;Людина;4;Backlog

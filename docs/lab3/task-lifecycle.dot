@@ -1,0 +1,30 @@
+digraph lifecycle {
+  rankdir=LR; nodesep=0.7; ranksep=1.15;
+  graph [fontname="DejaVu Sans", fontsize=13, labelloc=t,
+         label="Життєвий цикл тікета TeamTasks (GitHub Issues + Projects)\nНад стрілками — ролі, що можуть виконати перехід\n "];
+  node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef2f7", penwidth=1.4, margin="0.2,0.1"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor="#333333"];
+  Backlog [label="Backlog\n(створено, залежності\nне виконані)"];
+  Ready [label="Ready\n(можна брати)"];
+  InProgress [label="In Progress\n(виконується)", fillcolor="#e3f0e3"];
+  InReview [label="In Review\n(перевірка людиною)", fillcolor="#fff4d6"];
+  Blocked [label="Blocked\n(прогалина в SRS /\nперешкода)", fillcolor="#fde2e2"];
+  Done [label="Done\n(закрито: completed)", fillcolor="#d9ead3", penwidth=2.2];
+  NotPlanned [label="Closed: not planned\n(немає джерела в SRS)", fillcolor="#eeeeee"];
+
+  start -> Backlog [label="Агент (декомпозиція SRS),\nСтудент"];
+  Backlog -> Ready [label="Студент\n(усі «Blocked by» = Done,\nпопередній Gate = GO)"];
+  Backlog -> NotPlanned [label="Студент\n(тікет без REQ-ID)"];
+  Ready -> InProgress [label="Агент — Test, Feature, Doc, Verification\nСтудент — Gate, Validation"];
+  InProgress -> InReview [label="Агент\n(diff / PR / звіт готові)"];
+  InReview -> InProgress [label="Студент\n(повернуто на доопрацювання)"];
+  InReview -> Done [label="Студент\n(AC виконано, diff прийнято;\nдля Gate — рішення GO)"];
+  InProgress -> Blocked [label="Агент, Студент\n(потрібен адендум / рішення)"];
+  InReview -> Blocked [label="Студент\n(Gate = REVISE)"];
+  Blocked -> Ready [label="Студент\n(адендум пройшов SPEC-GATE)"];
+  Done -> InProgress [label="Студент\n(reopen: регресія\nпід час Verification)", style=dashed];
+
+  {rank=same; Blocked; NotPlanned}
+}
