@@ -10,3 +10,6 @@
 *.synctex.gz
 spec/srs.pdf
 __pycache__/
+.DS_Store
+*.docx
+~$*
