@@ -1,5 +1,5 @@
 digraph lifecycle {
-  rankdir=LR; nodesep=0.7; ranksep=1.15;
+  rankdir=TB; nodesep=0.5; ranksep=0.55;
   graph [fontname="DejaVu Sans", fontsize=13, labelloc=t,
          label="Життєвий цикл тікета TeamTasks (GitHub Issues + Projects)\nНад стрілками — ролі, що можуть виконати перехід\n "];
   node [fontname="DejaVu Sans", fontsize=12, shape=box, style="rounded,filled", fillcolor="#eef2f7", penwidth=1.4, margin="0.2,0.1"];
@@ -26,5 +26,5 @@ digraph lifecycle {
   Blocked -> Ready [label="Студент\n(адендум пройшов SPEC-GATE)"];
   Done -> InProgress [label="Студент\n(reopen: регресія\nпід час Verification)", style=dashed];
 
-  {rank=same; Blocked; NotPlanned}
+  {rank=same; InProgress; Blocked}
 }
