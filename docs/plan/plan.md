@@ -49,7 +49,7 @@
 
 ## 3. Декомпозиція
 
-29 тікетів: 1 Specification, 1 Addendum, 6 Gate, 6 Test, 7 Feature, 5 Verification, 3 Documentation, 1 Validation (повний перелік — `tickets.csv`). Джерелом кожного тікета є ID вимог. Тікетів без джерела в SRS немає (перевіряється `plan_check.py`).
+29 тікетів: 1 Specification, 1 Addendum, 6 Gate, 5 Test, 8 Feature, 4 Verification, 3 Documentation, 1 Validation (повний перелік — `tickets.csv`). Джерелом кожного тікета є ID вимог. Тікетів без джерела в SRS немає (перевіряється `plan_check.py`).
 
 **Приклади декомпозиції:**
 
